@@ -1,0 +1,72 @@
+diff --git a/ExamCalc b/ExamCalc.html
+index 752258f1ec776c3ab6574fd98e094fae5f01a0c6..a6b2a780ec92b4d7358ff3212f793a19570752b3 100644
+--- a/ExamCalc
++++ b/ExamCalc.html
+@@ -4,54 +4,60 @@
+     <title>Driver's License Eligibility Calculator</title>
+     <style>
+         #roadExamEligibility {
+             font-size: 20px;
+         }
+     </style>
+ </head>
+ <body>
+     <h1>Driver's License Eligibility Calculator</h1>
+     <form id="eligibilityForm">
+         <label for="birthdate">Date of Birth:</label>
+         <input type="date" id="birthdate" required>
+         <br>
+         <label for="permitDate">Permit Issue Date:</label>
+         <input type="date" id="permitDate" required>
+         <br>
+         <button type="button" onclick="calculateEligibility()">Calculate Road Exam Eligibility Date</button>
+     </form>
+     <div id="roadExamEligibility"></div>
+     <div id="instructorContact"></div>
+ 
+     <script>
+         function calculateEligibility() {
+             var birthdate = new Date(document.getElementById('birthdate').value);
+             var permitDate = new Date(document.getElementById('permitDate').value);
+-            
++
+             var roadExamEligibilityDate = new Date(birthdate);
+             roadExamEligibilityDate.setFullYear(roadExamEligibilityDate.getFullYear() + 16);
+ 
+             // Calculate the minimum eligibility date based on the 6-month requirement
+             var minEligibilityDate = new Date(permitDate);
+             minEligibilityDate.setMonth(minEligibilityDate.getMonth() + 6);
+ 
+             if (minEligibilityDate > roadExamEligibilityDate) {
+                 roadExamEligibilityDate = new Date(minEligibilityDate);
+             }
+ 
+-            // Ensure the day of the road exam eligibility date is on the same day as the birthdate
+-            roadExamEligibilityDate.setDate(birthdate.getDate());
++            // Align with the birthdate's day without moving earlier than the minimum eligibility date
++            var alignedDate = new Date(roadExamEligibilityDate);
++            alignedDate.setDate(birthdate.getDate());
++            if (alignedDate >= minEligibilityDate) {
++                roadExamEligibilityDate = alignedDate;
++            }
+ 
+             // Add one day to the eligibility date
+             roadExamEligibilityDate.setDate(roadExamEligibilityDate.getDate() + 1);
+ 
+-            document.getElementById('roadExamEligibility').innerHTML = 'Road Exam Eligibility Date: ' + roadExamEligibilityDate.toDateString();
++            document.getElementById('roadExamEligibility').innerHTML =
++                'Road Exam Eligibility Date: ' + roadExamEligibilityDate.toDateString();
+ 
+-            // Calculate the Estimated Contact from BTW Instructor date, which is 45 days prior to eligibility date
++            // Calculate the Estimated Contact from BTW Instructor date, 45 days prior to eligibility date
+             var instructorContactDate = new Date(roadExamEligibilityDate);
+-            instructorContactDate.setDate(roadExamEligibilityDate.getDate() - 45);
++            instructorContactDate.setDate(instructorContactDate.getDate() - 45);
+ 
+-            document.getElementById('instructorContact').innerHTML = 'Estimated Contact from BTW Instructor: ' + instructorContactDate.toDateString();
++            document.getElementById('instructorContact').innerHTML =
++                'Estimated Contact from BTW Instructor: ' + instructorContactDate.toDateString();
+         }
+     </script>
+ </body>
+ </html>
